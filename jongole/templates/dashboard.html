@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Jongole Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 60px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 6px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .logout-btn {
+            background: #d9534f;
+            color: #ffffff;
+            border: none;
+            padding: 10px 16px;
+            font-size: 14px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: #c9302c;
+        }
+
+        .card {
+            border: 1px solid #e1e5ea;
+            padding: 20px;
+            border-radius: 4px;
+            background: #fafafa;
+        }
+
+        .row {
+            margin-bottom: 10px;
+        }
+
+        .label {
+            font-weight: bold;
+            display: inline-block;
+            width: 150px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+   <header>
+    <h1>Welcome to Jongole</h1>
+
+    <nav>
+        <a href="{% url 'dashboard' %}">Dashboard</a> |
+        <a href="{% url 'home' %}">Home</a> |
+        <a href="{% url 'notification' %}">Notifications</a> |
+        <a href="{% url 'profile' %}">Profile</a>
+    </nav>
+
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="logout-btn">
+            Logout
+        </button>
+    </form>
+</header>
+
+
+    <div class="card">
+        <h3>User Information</h3>
+
+        <div class="row">
+            <span class="label">User ID:</span>
+            <span>{{ user.user_id }}</span>
+        </div>
+
+        <div class="row">
+            <span class="label">Email / Phone:</span>
+            <span>{{ user.email_or_phone }}</span>
+        </div>
+
+        <div class="row">
+            <span class="label">Role:</span>
+            <span>{{ user.role }}</span>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
